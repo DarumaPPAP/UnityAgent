@@ -23,7 +23,7 @@ branch運用の正本は `.github/branch-policy.json`、説明は `docs/developm
 4. bounded TaskはFast Pathを使う。Graph、Local Loop、SubAgentは分解・修復・独立並列作業が必要な場合にだけ利用する。
 5. Orchestrationは必要Capabilityを要求する。専門作業はSubAgent Definitionから適格なSubAgentを解決する。Provider-backed CapabilityはRuntime Tool Brokerが実行Backendを解決・実行し、Providerless reasoningはCanonical Runtime HandoffからCodexRunnerが実行する。SubAgent / Providerの直接呼出しでApproval / Scopeを迂回しない。
 6. 開発中は変更範囲と影響する安全性契約に限定したテストを先に実行する。Python unittest は `-q -b` で成功ログを抑え、AI Contextに成功ログ全文を取り込まない。必要な失敗箇所だけを読む。現時点の必須CIは静的Validator・Package Build・Phase 1の限定Python Regressionを実行する。部分回帰PASSを旧Full RegressionやUnity E2Eの代替と扱わない。Skip・未観測をPASS扱いしない。
-7. 承認済み依頼に複数段階が含まれるなら全体のGoalまで継続する。依頼外の次Taskには進まない。LoopはGoal / Failureを基準とし、既存Retry Budgetを守る。
+7. 承認済み依頼に複数段階が含まれるなら全体のGoalまで継続する。依頼外の次Taskには進まない。LoopはGoal / Failureを基準とし、既存Retry Budgetを守る。自ら選んだ方法が失敗した場合は、既存Policy・Route・Capability・Approvalの境界内で別の方法を検討し、独立して完了可能な作業を続ける。必須Gateの代替や権限の迂回はしない。追加指示では確定済みDecisionと有効なEvidenceを維持し、影響範囲だけ再判断・再検証する。
 
 ## Test lifecycle
 - テストは機能の責務・Failureごとに適度な大きさのTest Moduleへまとめ、異なる責務や実Unity E2Eを巨大な1ファイルに押し込まない。テスト数やファイル数を削減目的だけで変更しない。
